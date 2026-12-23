@@ -10,6 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck hooks/command tests/host_key.sh
+      - run: shellcheck -x -P SCRIPTDIR hooks/command tests/host_key.sh
       # Talks to the real gateway, so it also notices if its key ever changes.
       - run: bash tests/host_key.sh
