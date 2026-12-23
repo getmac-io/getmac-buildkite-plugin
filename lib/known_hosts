@@ -1,0 +1,3 @@
+# The host keys the GetMac SSH gateway may present. Before the gateway's key is
+# ever changed, the new one is added here first and the old one removed later.
+ssh.getmac.io ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBj6I3Q702vffRRdbCaQ44vz243K1VED3zxa73u9oKEX

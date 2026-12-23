@@ -21,8 +21,12 @@ fi
 vm_id=$(echo "${vm_json}" | jq -r '.id')
 getmac_log "Connecting to VM ${vm_id} via SSH..."
 
-ssh -o StrictHostKeyChecking=no \
-    -o UserKnownHostsFile=/dev/null \
+# The build command and its secrets go through this connection, so only our own
+# gateway will do.
+ssh -o StrictHostKeyChecking=yes \
+    -o UserKnownHostsFile="${DIR}/../lib/known_hosts" \
+    -o GlobalKnownHostsFile=/dev/null \
+    -o HostKeyAlgorithms=ssh-ed25519 \
     -o LogLevel=ERROR \
     -i "${GETMAC_SSH_PRIVATE_KEY_PATH}" \
     -p 22 \
